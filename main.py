@@ -65,6 +65,11 @@ def check(text: str) -> None:
     assert abs(sum(FRAGRANCE_G) - 4.50) < 1e-9
     assert abs(sum(FRAGRANCE_G) + ETHANOL_G - 30.00) < 1e-9
     assert abs(sum(FRAGRANCE_G) / 30.00 - 0.15) < 1e-9
+    # Every public note, and only those, must be named in the recipe.
+    lowered = text.lower()
+    for note in ("almond", "coffee", "tuberose", "jasmine sambac",
+                 "tonka bean", "cacao", "vanilla"):
+        assert note in lowered, f"missing note: {note}"
 
 
 def main() -> None:
